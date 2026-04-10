@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmark Manager</title>
+    <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+    body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+      .container {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+    h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+    h2 {
+  color: #444;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+    .form-group {
+  margin-bottom: 15px;
+}
+    .form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+
+/* Input and select elements within form group: Sets width to 100%, adds padding, border, and border radius */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+
+/* Button element: Sets background color, text color, removes border, adds padding, cursor style, and border radius */
+button {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+
+/* Button hover state: Changes background color on hover */
+button:hover {
+  background-color: #45a049;
+}
+
+
+/* Add bookmark form, filter section, and bookmarks container classes: Adds bottom margin */
+.add-bookmark-form,
+.filter-section,
+.bookmarks-container {
+  margin-bottom: 30px;
+}
+
+
+/* Filter buttons container class: Sets display to flex, adds gap between items, and bottom margin */
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+
+/* Filter button class: Sets background color and text color */
+.filter-btn {
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+
+/* Active filter button class: Sets background color and text color for the active button */
+.filter-btn.active {
+  background-color: #4caf50;
+  color: white;
+}
+
+
+/* Bookmark item class: Sets background color, left border, padding, bottom margin, border radius, flex display, justifies content, and aligns items */
+.bookmark-item {
+  background-color: #f9f9f9;
+  border-left: 4px solid #4caf50;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+/* H3 within bookmark info: Adds bottom margin */
+.bookmark-info h3 {
+  margin-bottom: 5px;
+}
+
+
+/* Bookmark category class: Sets display, padding, background color, border radius, font size, and top margin */
+.bookmark-category {
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: #e6e6e6;
+  border-radius: 10px;
+  font-size: 0.8em;
+  margin-top: 5px;
+}
+
+
+/* Bookmark link class: Sets text color and removes text decoration */
+.bookmark-link {
+  color: #4caf50;
+  text-decoration: none;
+}
+
+
+/* Bookmark link hover state: Adds underline on hover */
+.bookmark-link:hover {
+  text-decoration: underline;
+}
+    </style>
+</head>
+<body>
+    <!-- Main container for the application -->
+    <div class="container">
+      <!-- Main heading of the page -->
+      <h1>Bookmark Manager</h1>
+
+
+      <!-- Section containing the form to add new bookmarks -->
+      <div class="add-bookmark-form">
+        <h2>Add New Bookmark</h2>
+        <!-- Form for submitting new bookmark details -->
+        <form id="bookmarkForm">
+             <!-- Form group for website title input -->
+          <div class="form-group">
+            <label for="websiteTitle">Website Title:</label>
+            <input type="text" id="websiteTitle" required />
+          </div>
+          <!-- Form group for website URL input -->
+          <div class="form-group">
+            <label for="websiteUrl">Website URL:</label>
+            <input
+              type="url"
+              id="websiteUrl"
+              required
+              placeholder="https://example.com"
+            />
+          </div>
+          <!-- Form group for category selection -->
+          <div class="form-group">
+            <label for="category">Category:</label>
+            <select id="category">
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Entertainment">Entertainment</option>
+            </select>
+          </div>
+          <!-- Submit button for the form -->
+          <button type="submit">Add Bookmark</button>
+        </form>
+      </div>
+
+
+      <!-- Section for filtering bookmarks by category -->
+      <div class="filter-section">
+        <h2>Filter Bookmarks</h2>
+        <!-- Container for filter buttons -->
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-category="All">All</button>
+          <button class="filter-btn" data-category="Work">Work</button>
+          <button class="filter-btn" data-category="Study">Study</button>
+          <button class="filter-btn" data-category="Entertainment">
+            Entertainment
+          </button>
+        </div>
+      </div>
+
+
+      <!-- Section where the list of bookmarks is displayed -->
+      <div class="bookmarks-container">
+        <h2>Your Bookmarks</h2>
+        <!-- Container where JavaScript will render the bookmark items -->
+        <div id="bookmarksList"></div>
+      </div>
+    </div>
+
+
+    <!-- Link to the JavaScript file -->
+    <script>
+        const form=document.getElementById("bookmarkForm")
+       let bookmarks = loadBookmarks();
+        let currentFilter ="All";
+        const bookmarksList = document.getElementById("bookmarksList");
+        const filterButtons= document.querySelectorAll('.filter-btn') ;
+        function addBookMark(e){
+            e.preventDefault();
+            const websiteTitle=document.getElementById("websiteTitle").value;
+             const websiteUrl=document.getElementById("websiteUrl").value;
+             const category =document.getElementById("category").value;
+             const newBookmark ={
+                id:Date.now(),
+                title:websiteTitle,
+                url:websiteUrl,
+                category:category
+             };
+             bookmarks.push(newBookmark)
+              renderBookmarks();
+             console.log(bookmarks )
+        }
+        form.addEventListener("submit",addBookMark);
+        
+        function renderBookmarks(){
+          const  filteredBookmarks=filterBookmarks(currentFilter )
+            if(bookmarks.length === 0){
+                bookmarksList.innerHTML='<p>No bookmarks found.</p>';
+                return;
+            }
+            bookmarks.forEach(function(bookmark) {
+            const { id, title, url, category } = bookmark;
+            console.log(id, title, url, category);
+             const bookmarkElement = document.createElement("div");
+             bookmarkElement.classList.add("bookmark-item");
+             const bookmarkInfo = document.createElement("div");
+             bookmarkInfo.classList.add("bookmark-info");
+            const titleEl = document.createElement("h3");              
+            titleEl.textContent = title;
+            bookmarkInfo.appendChild(titleEl);
+            const urlEl = document.createElement("a");
+            urlEl.href = url;
+            urlEl.textContent = url;
+            urlEl.target = "_blank";
+            bookmarkInfo.appendChild(urlEl);
+             const categoryEl = document.createElement("div");
+             categoryEl.classList.add("bookmark-category");
+             categoryEl.textContent = category;
+             bookmarkInfo.appendChild(categoryEl);
+             bookmarkElement.appendChild(bookmarkInfo);
+                 const deleteBtn = document.createElement("button");
+            deleteBtn.classList.add("delete-btn");
+            deleteBtn.textContent = "Delete";
+            deleteBtn.setAttribute("data-id", id);
+            bookmarkElement.appendChild(deleteBtn);
+            const btnInsideCard = bookmarkElement.querySelector(".delete-btn");
+            btnInsideCard.addEventListener("click", () => deleteBookmark(id));
+            bookmarksList.appendChild(bookmarkElement);
+
+            });
+        }
+        function filterBookmarks(categoryFilter) {
+          if (categoryFilter === "All") return bookmarks;
+          return bookmarks.filter(bookmark => bookmark.category === categoryFilter);
+        }
+        function init(){
+            filterButtons.forEach(button=>{
+                button.addEventListener("click",()=>{
+                  filterButtons.forEach(btn=>btn.classList.remove("active"));
+                  button.classList.add("active");
+                  currentFilter= button.dataset.category;
+                  renderBookmarks();
+                });
+            });
+        }
+        document.addEventListener("DOMContentLoaded", init);
+        function deleteBookmark (id){
+          const updatedBookmarks= bookmarks.filter(bookmark =>bookmark .id !==id);
+          bookmarks.length = 0; 
+          bookmarks.push(...updatedBookmarks);
+          saveBookmarks();
+          renderBookmarks();
+        }
+        const DEFAULT_SETTINGS=Object.freeze({
+          storageKey: "bookmarksData",
+          categories: ["Work", "Study", "Entertainment"],
+          defaultCategory: "Work",                     
+          initialFilter: "All",                       
+          noBookmarksMessage: "No bookmarks found.",   
+          bookmarkContainerId: "bookmarksList"  
+        });
+        function  saveBookmarks() {
+           const bookmarksString = JSON.stringify(bookmarks);
+           localStorage.setItem(DEFAULT_SETTINGS.storageKey, bookmarksString);
+        }
+        function loadBookmarks() {
+          const savedData = localStorage.getItem(DEFAULT_SETTINGS.storageKey);
+          return savedData ? JSON.parse(savedData) : [];
+        }
+    </script>
+</body>
+</html>

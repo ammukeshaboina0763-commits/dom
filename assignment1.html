@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>assignment1</title>
+</head>
+<body>
+    <h2 id="greeting">Hi!</h2>
+    <p id="intro">This is my first DOM project</p>
+    <ul>
+        <li class="task">Task1</li>
+        <li class="task">Task2</li>
+        <li class="task">Task3</li>
+        <li class="task">Task4</li>
+    </ul>
+    <img id="mainImage" src="https://i.natgeofe.com/n/365cab4b-7c9f-487a-a76d-0ec4cb6d433a/emperor-penguin_thumb_4x3.jpg" width="200px" height="200px"/>
+    <p id="caption">this is penguin</p>
+    <ul id="bookList"></ul>
+<style>
+  table {
+    border-collapse: collapse;
+    margin: 20px auto; /* Center the table horizontally */
+    text-align: center; /* Center-align text in cells */
+  }
+  table, th, td {
+    border: 1px solid black; /* Add borders */
+    padding: 8px 12px;
+  }
+  th {
+    background-color: #f0f0f0; /* Optional: header background */
+  }
+</style>
+<body>
+
+<table id="timesTable">
+  <thead>
+    <tr>
+      <th>Number</th>
+      <th>x5 Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Rows will be inserted here by JavaScript -->
+  </tbody>
+</table>
+    <script>
+        document.getElementById('greeting').textContent='Hi!,Iam Deekshitha';
+        document.getElementById('intro').style.color='purple';
+        document.getElementById('intro').style.fontSize='18px';
+        document.getElementsByClassName('task')[0].style.fontStyle='italic'
+        document.getElementsByClassName('task')[1].style.fontStyle='italic'
+        document.getElementsByClassName('task')[1].style.backgroundColor='lightblue'
+        document.getElementsByClassName('task')[2].style.fontStyle='italic'
+        document.getElementsByClassName('task')[3].style.fontStyle='italic'
+        let img=document.getElementById('mainImage')
+        img.src='https://tse3.mm.bing.net/th/id/OIP.mX4Nl_Z9AhJT3BWGaTtcywHaEQ?w=1334&h=768&rs=1&pid=ImgDetMain&o=7&rm=3';
+        document.getElementById('caption').textContent='this is image 2';
+        let array=['book1','book2',"book3",'book4','book5']
+        let arr=document.getElementById("bookList")
+        for(let i=0;i<5;i++){
+            const li=document.createElement('li');
+            li.textContent=array[i]
+            arr.append(li);
+        }
+        const tbody = document.querySelector("#timesTable tbody");
+
+  for (let i = 1; i <= 10; i++) {
+    const row = document.createElement("tr"); // create table row
+
+    const colNumber = document.createElement("td"); // first column
+    colNumber.textContent = i;
+
+    const colResult = document.createElement("td"); // second column
+    colResult.textContent = i * 5;
+
+    row.appendChild(colNumber);
+    row.appendChild(colResult);
+
+    tbody.appendChild(row); // add row to table body
+  }
+  </script>
+</body>
+</html>

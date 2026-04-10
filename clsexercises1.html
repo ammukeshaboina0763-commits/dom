@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom</title>
+</head>
+<body>
+    <h1 id="mainHeading">Hello</h1>
+    <p id="para">This is a paragraph</p>
+    <p id="info"> This is a normal text</p>
+    <p class="note">Note 1</p>
+    <p class="note">Note 2</p>
+    <div id="container">
+    <p>This is the original paragraph</p>
+    </div>
+    <img id="myImage" src="https://wallpapers.com/images/featured/most-beautiful-nature-hdb30wtkjbn08xlf.jpg" alt="Old Image" width="200">
+    <h1 id="main-heading">Welcome to DOM</h1>
+    <p class="description">Learning DOM is fun!</p>
+    <button>Click me</button>
+    <button>Don't click me</button>
+    <div><span style='display:none'>This is a span inside a div</span></div>
+    <table id="table">5*5 table</table>
+     <style>
+    table, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 10px;
+      text-align: center;
+    }
+  </style>
+    <script>
+        document.getElementById('mainHeading').textContent='Welcome to DOM!';
+        document.getElementById('para').style.color='Green';
+        document.getElementById('info').innerHTML=' <strong>This is bold text now!</strong>';
+        document.getElementsByClassName("note")[0].style.fontStyle='italic';
+        document.getElementsByClassName("note")[1].style.fontStyle='italic';
+         document.getElementById('container').innerHTML+='<p>This paragraph was added using JavaScript!</p>';
+         let img=document.getElementById('myImage');
+         img.src='https://th.bing.com/th/id/R.2385ff8a52793bc74c835cab557a2f99?rik=T2MNoZH2HHvqWw&riu=http%3a%2f%2fwallup.net%2fwp-content%2fuploads%2f2016%2f01%2f111509-landscape-nature.jpg&ehk=ufwETSINPVhGrhOVR60lLxMuOTB1rEHjaa33l%2bymDEs%3d&risl=&pid=ImgRaw&r=0'
+         console.log(img);
+         document.getElementById('main-heading').innerHTML='<p>Welcome <span>Student</span></p>';
+         document.getElementsByClassName('description')[0].textContent='DOM is powerful';
+         document.getElementsByClassName('description')[0].style.color='blue';
+         document.querySelector('button').innerText='Clicked!';
+         let qery=document.querySelector("div");
+         console.log(qery.innerText)
+         console.log(qery.innerHTML)
+         console.log(qery.textContent)
+        let table=document.getElementById('table')
+        let count=1
+        for(let i=1;i<=5;i++){
+            const row=document.createElement('tr')
+            for(let j=1;j<=5;j++){
+                const col=document.createElement('td')
+                col.textContent=count;
+                count++
+                row.appendChild(col)
+            }
+            table.appendChild(row)
+        }
+        document.body.appendChild(table)
+    </script>
+</body>
+</html>

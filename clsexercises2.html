@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        body{
+            height:100vh;
+            background: radial-gradient(circle at top,#1b245a,#050814);
+            display:flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            text-align: center;
+        }
+        .clock-card{
+            background: rgba(0,0,0,0.75);
+            padding:40px;
+            box-shadow:0 0 40px rgba(0,0,0,0.6)
+        }
+        .clock-card h1{
+            color:#ff4d6d;
+            margin-bottom:30px;
+        }
+        .time{
+            font-size: 64px;
+            color:white;
+            margin-bottom:15px;
+            text-shadow: 0 0 12px rgba(255,255,255,0.6);
+        }
+        .date {
+            color: #cfcfcf;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #ff2e55;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="clock-card">
+            <h1>Digital Clock - Indian Standard Time</h1>
+            <div id="time" class="time">15:24:30</div>
+            <div id="date" class="date">04/04/2026</div>
+            <button id="toggle-btn">Switch to 24-hours format</button>
+        </div>
+    </div>
+    <script>
+        let timeElement=document.getElementById('time')
+        let dateElement=document.getElementById('date')
+        let is24Hour=false;
+        let toggleBtn=document.getElementById('toggle-btn');
+        toggleBtn.addEventListener('click', () => {
+                is24Hour = !is24Hour;
+                updateTime();
+            });
+        function updateTime(){
+            let now=new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            minutes=String(minutes).padStart(2,'0');
+            seconds=String(seconds).padStart(2,'0');
+            let ampm=''
+            if (!is24Hour) {
+                ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12 || 12;
+                toggleBtn.textContent = 'Switch to 24-hour format';
+            } else {
+                toggleBtn.textContent = 'Switch to 12-hour format';
+            }
+            timeElement.textContent=`${hours}:${minutes}:${seconds}${ampm}`;
+            let date=now.getDate();
+            let month=now.getMonth()+1;
+            let fullYear=now.getFullYear();
+            date=String(date).padStart(2,'0');
+            month=String(month).padStart(2,'0');
+            dateElement.textContent=`${date}/${month}/${fullYear}`;
+            
+        }
+        updateTime();
+        setInterval(updateTime,1000)
+    </script>
+</body>
+</html>
